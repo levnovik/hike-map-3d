@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Hiking Path Viewer & Analyzer</title>
+
+    <!-- CesiumJS -->
+    <script src="https://cesium.com/downloads/cesiumjs/releases/1.112/Build/Cesium/Cesium.js"></script>
+    <link href="https://cesium.com/downloads/cesiumjs/releases/1.112/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Chart.js for elevation profiles -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom styles -->
+    <style>
+        body, html {
+            width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden;
+            font-family: sans-serif;
+        }
+
+        #cesiumContainer {
+            width: 100%; height: 100vh;
+            position: relative;
+        }
+
+        .control-panel {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(42, 42, 42, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+            backdrop-filter: blur(10px);
+            min-width: 300px;
+            max-height: calc(100vh - 20px);
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .analysis-panel {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(42, 42, 42, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+            backdrop-filter: blur(10px);
+            width: 350px;
+            max-height: calc(100vh - 20px);
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+        }
+
+        .btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 4px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #45a049;
+        }
+
+        .btn-secondary {
+            background: #2196F3;
+        }
+
+        .btn-secondary:hover {
+            background: #1976D2;
+        }
+
+        .file-input {
+            margin: 10px 0;
+            padding: 8px;
+            border: 1px solid #555;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        .track-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin: 10px 0;
+        }
+
+        .track-item {
+            background: rgba(255, 255, 255, 0.1);
+            margin: 5px 0;
+            padding: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .track-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .track-item.selected {
+            background: rgba(76, 175, 80, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Cesium 3D Viewer -->
+    <div id="cesiumContainer"></div>
+
+    <!-- Control Panel -->
+    <div class="control-panel">
+        <h3>🏔️ Hiking Path Viewer</h3>
+
+        <!-- File Upload -->
+        <div>
+            <label for="gpxUpload">Upload GPX Files:</label>
+            <input type="file" id="gpxUpload" class="file-input" multiple accept=".gpx" />
+        </div>
+
+        <!-- Load Sample Data -->
+        <button id="loadSampleData" class="btn btn-secondary">
+            📁 Load Sample Hikes
+        </button>
+
+        <!-- Track List -->
+        <div>
+            <h4>📍 Loaded Tracks</h4>
+            <div id="trackList" class="track-list">
+                <div class="track-item" style="text-align: center; color: #888;">
+                    No tracks loaded yet
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Controls -->
+        <div>
+            <h4>🗺️ Map Controls</h4>
+            <button id="toggleTerrain" class="btn">Toggle Terrain</button>
+            <button id="toggleDay" class="btn">Day/Night</button>
+            <button id="resetView" class="btn">Reset View</button>
+        </div>
+
+        <!-- View Options -->
+        <div>
+            <h4>👁️ View Options</h4>
+            <label>
+                <input type="checkbox" id="showElevation" checked> Elevation Colors
+            </label><br>
+            <label>
+                <input type="checkbox" id="showWaypoints" checked> Waypoints
+            </label><br>
+            <label>
+                <input type="checkbox" id="clampToGround"> Clamp to Ground
+            </label>
+        </div>
+    </div>
+
+    <!-- Analysis Panel -->
+    <div id="analysisPanel" class="analysis-panel">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3>📊 Path Analysis</h3>
+            <button id="closeAnalysis" class="btn" style="padding: 4px 8px;">✕</button>
+        </div>
+
+        <div id="selectedTrackInfo">
+            <h4 id="trackName">Select a track to analyze</h4>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-grid" id="trackStats" style="display: none;">
+            <div class="stat-item">
+                <div class="stat-value" id="totalDistance">-</div>
+                <div>Distance (km)</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="totalElevation">-</div>
+                <div>Elevation Gain (m)</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="maxElevation">-</div>
+                <div>Max Elevation (m)</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="duration">-</div>
+                <div>Duration</div>
+            </div>
+        </div>
+
+        <!-- Elevation Profile Chart -->
+        <div id="chartContainer" style="display: none;">
+            <h4>📈 Elevation Profile</h4>
+            <canvas id="elevationChart" width="300" height="150"></canvas>
+        </div>
+
+        <div id="trackControls" style="display: none;">
+            <button id="flyToTrack" class="btn">🎯 Fly to Track</button>
+            <button id="exportTrack" class="btn btn-secondary">💾 Export Data</button>
+        </div>
+    </div>
+
+    <!-- Loading indicator -->
+    <div id="loadingIndicator" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+                                      background: rgba(0,0,0,0.8); color: white; padding: 20px; border-radius: 8px;
+                                      display: none; z-index: 2000;">
+        <div style="text-align: center;">
+            <div style="border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50%;
+                        width: 30px; height: 30px; animation: spin 2s linear infinite; margin: 0 auto 10px;"></div>
+            <div id="loadingText">Loading...</div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+
+    <!-- JavaScript Modules -->
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>

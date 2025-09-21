@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hike Map 3D - Test Page</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f0f0f0; }
+        .test-section { background: white; padding: 20px; margin: 10px 0; border-radius: 8px; }
+        .success { color: green; } .error { color: red; } .info { color: blue; }
+        .launch-btn { background: #4CAF50; color: white; padding: 15px 30px; font-size: 18px; border: none; border-radius: 5px; cursor: pointer; }
+        .launch-btn:hover { background: #45a049; }
+    </style>
+</head>
+<body>
+    <h1>🏔️ Hike Map 3D - Application Test</h1>
+
+    <div class="test-section">
+        <h2>📋 Pre-flight Checklist</h2>
+        <div id="checkResults">
+            <p class="info">Running tests...</p>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🚀 Launch Application</h2>
+        <p>Click the button below to launch the full Hike Map 3D application:</p>
+        <button class="launch-btn" onclick="window.open('index.html', '_blank')">
+            🏔️ Launch Hike Map 3D
+        </button>
+    </div>
+
+    <div class="test-section">
+        <h2>📁 Sample Data</h2>
+        <p>The following sample GPX files are available:</p>
+        <ul>
+            <li><strong>Mountain Ridge Trail</strong> - 12km challenging hike with 800m elevation gain</li>
+            <li><strong>Pacific Coast Trail</strong> - 8km easy coastal walk</li>
+            <li><strong>Forest Loop Trail</strong> - 6km moderate forest loop</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>ℹ️ System Information</h2>
+        <div id="systemInfo">
+            <p><strong>User Agent:</strong> <span id="userAgent"></span></p>
+            <p><strong>WebGL Support:</strong> <span id="webglSupport"></span></p>
+            <p><strong>Local Server:</strong> <span id="serverStatus"></span></p>
+        </div>
+    </div>
+
+    <script>
+        // System information
+        document.getElementById('userAgent').textContent = navigator.userAgent;
+
+        // WebGL test
+        function checkWebGL() {
+            try {
+                const canvas = document.createElement('canvas');
+                const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+                return gl !== null;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        document.getElementById('webglSupport').innerHTML = checkWebGL()
+            ? '<span class="success">✅ Supported</span>'
+            : '<span class="error">❌ Not supported</span>';
+
+        document.getElementById('serverStatus').innerHTML =
+            window.location.protocol === 'http:' || window.location.protocol === 'https:'
+                ? '<span class="success">✅ Running</span>'
+                : '<span class="error">❌ File protocol detected - use HTTP server</span>';
+
+        // Run file checks
+        async function runChecks() {
+            const results = [];
+
+            // Check main files
+            const filesToCheck = [
+                'index.html',
+                'src/main.js',
+                'src/services/cesium.js',
+                'src/services/gpxParser.js',
+                'src/services/analytics.js',
+                'src/components/ui.js',
+                'src/services/dataLoader.js',
+                'data/gpx/sample_mountain_trail.gpx',
+                'data/gpx/coastal_walk.gpx',
+                'data/gpx/forest_loop.gpx'
+            ];
+
+            for (const file of filesToCheck) {
+                try {
+                    const response = await fetch(file, { method: 'HEAD' });
+                    if (response.ok) {
+                        results.push(`<p class="success">✅ ${file}</p>`);
+                    } else {
+                        results.push(`<p class="error">❌ ${file} (HTTP ${response.status})</p>`);
+                    }
+                } catch (error) {
+                    results.push(`<p class="error">❌ ${file} (${error.message})</p>`);
+                }
+            }
+
+            // Update results
+            document.getElementById('checkResults').innerHTML = results.join('');
+        }
+
+        // Run checks when page loads
+        runChecks();
+    </script>
+</body>
+</html>

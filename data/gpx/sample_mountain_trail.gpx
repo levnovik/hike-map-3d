@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="HikeMap3D" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Mountain Ridge Trail</name>
+    <desc>Challenging mountain ridge hike with spectacular views</desc>
+    <time>2024-08-15T09:00:00Z</time>
+  </metadata>
+  <trk>
+    <name>Mountain Ridge Trail</name>
+    <desc>A challenging 12km hike along a mountain ridge with 800m elevation gain</desc>
+    <type>hiking</type>
+    <trkseg>
+      <trkpt lat="47.7511" lon="-121.1309">
+        <ele>1200</ele>
+        <time>2024-08-15T09:00:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7515" lon="-121.1305">
+        <ele>1220</ele>
+        <time>2024-08-15T09:05:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7520" lon="-121.1300">
+        <ele>1250</ele>
+        <time>2024-08-15T09:10:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7525" lon="-121.1295">
+        <ele>1280</ele>
+        <time>2024-08-15T09:15:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7530" lon="-121.1290">
+        <ele>1310</ele>
+        <time>2024-08-15T09:20:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7535" lon="-121.1285">
+        <ele>1340</ele>
+        <time>2024-08-15T09:25:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7540" lon="-121.1280">
+        <ele>1380</ele>
+        <time>2024-08-15T09:30:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7545" lon="-121.1275">
+        <ele>1420</ele>
+        <time>2024-08-15T09:35:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7550" lon="-121.1270">
+        <ele>1460</ele>
+        <time>2024-08-15T09:40:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7555" lon="-121.1265">
+        <ele>1500</ele>
+        <time>2024-08-15T09:45:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7560" lon="-121.1260">
+        <ele>1540</ele>
+        <time>2024-08-15T09:50:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7565" lon="-121.1255">
+        <ele>1580</ele>
+        <time>2024-08-15T09:55:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7570" lon="-121.1250">
+        <ele>1620</ele>
+        <time>2024-08-15T10:00:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7575" lon="-121.1245">
+        <ele>1660</ele>
+        <time>2024-08-15T10:05:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7580" lon="-121.1240">
+        <ele>1700</ele>
+        <time>2024-08-15T10:10:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7585" lon="-121.1235">
+        <ele>1740</ele>
+        <time>2024-08-15T10:15:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7590" lon="-121.1230">
+        <ele>1780</ele>
+        <time>2024-08-15T10:20:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7595" lon="-121.1225">
+        <ele>1820</ele>
+        <time>2024-08-15T10:25:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7600" lon="-121.1220">
+        <ele>1860</ele>
+        <time>2024-08-15T10:30:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7605" lon="-121.1215">
+        <ele>1900</ele>
+        <time>2024-08-15T10:35:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7610" lon="-121.1210">
+        <ele>1940</ele>
+        <time>2024-08-15T10:40:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7615" lon="-121.1205">
+        <ele>1980</ele>
+        <time>2024-08-15T10:45:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7620" lon="-121.1200">
+        <ele>2000</ele>
+        <time>2024-08-15T10:50:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7615" lon="-121.1195">
+        <ele>1980</ele>
+        <time>2024-08-15T10:55:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7610" lon="-121.1190">
+        <ele>1960</ele>
+        <time>2024-08-15T11:00:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7605" lon="-121.1185">
+        <ele>1940</ele>
+        <time>2024-08-15T11:05:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7600" lon="-121.1180">
+        <ele>1920</ele>
+        <time>2024-08-15T11:10:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7595" lon="-121.1175">
+        <ele>1900</ele>
+        <time>2024-08-15T11:15:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7590" lon="-121.1170">
+        <ele>1880</ele>
+        <time>2024-08-15T11:20:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7585" lon="-121.1165">
+        <ele>1860</ele>
+        <time>2024-08-15T11:25:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7580" lon="-121.1160">
+        <ele>1840</ele>
+        <time>2024-08-15T11:30:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7575" lon="-121.1155">
+        <ele>1820</ele>
+        <time>2024-08-15T11:35:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7570" lon="-121.1150">
+        <ele>1800</ele>
+        <time>2024-08-15T11:40:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7565" lon="-121.1145">
+        <ele>1780</ele>
+        <time>2024-08-15T11:45:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7560" lon="-121.1140">
+        <ele>1760</ele>
+        <time>2024-08-15T11:50:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7555" lon="-121.1135">
+        <ele>1740</ele>
+        <time>2024-08-15T11:55:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7550" lon="-121.1130">
+        <ele>1720</ele>
+        <time>2024-08-15T12:00:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7545" lon="-121.1125">
+        <ele>1700</ele>
+        <time>2024-08-15T12:05:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7540" lon="-121.1120">
+        <ele>1680</ele>
+        <time>2024-08-15T12:10:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7535" lon="-121.1115">
+        <ele>1660</ele>
+        <time>2024-08-15T12:15:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7530" lon="-121.1110">
+        <ele>1640</ele>
+        <time>2024-08-15T12:20:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7525" lon="-121.1105">
+        <ele>1620</ele>
+        <time>2024-08-15T12:25:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7520" lon="-121.1100">
+        <ele>1600</ele>
+        <time>2024-08-15T12:30:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7515" lon="-121.1095">
+        <ele>1580</ele>
+        <time>2024-08-15T12:35:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7510" lon="-121.1090">
+        <ele>1560</ele>
+        <time>2024-08-15T12:40:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7505" lon="-121.1085">
+        <ele>1540</ele>
+        <time>2024-08-15T12:45:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7500" lon="-121.1080">
+        <ele>1520</ele>
+        <time>2024-08-15T12:50:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7495" lon="-121.1075">
+        <ele>1500</ele>
+        <time>2024-08-15T12:55:00Z</time>
+      </trkpt>
+      <trkpt lat="47.7490" lon="-121.1070">
+        <ele>1480</ele>
+        <time>2024-08-15T13:00:00Z</time>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>
